@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brasa Dorada · Demo de KALLPA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Lora:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#C8102E;--naranja:#F28C28;--ambar:#FFB400;--crema:#FFF8EE;--carbon:#1F1410;--tx:#2A1C15;--soft:#7A6A60;--line:#EADBC8;--ok:#16A34A;--wa:#25D366;--wabg:#ECE5DD;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--crema);color:var(--tx);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.top{position:sticky;top:0;z-index:20;background:var(--carbon);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.02em}
+.brand i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--naranja),var(--rojo));font-size:22px}
+.brand small{display:block;font-weight:600;font-size:12px;color:#E8CFB8;letter-spacing:.04em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tab{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#F5E6D8;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
+.tab.on{background:linear-gradient(90deg,var(--naranja),var(--rojo));color:#fff}
+.tab .b{background:#fff;color:var(--rojo);border-radius:999px;font-size:11px;padding:1px 7px;font-weight:900}
+.demo-bar{background:#FFF1DC;border-bottom:1px solid var(--line);padding:8px 16px;font-size:13px;color:var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo-bar b{color:var(--rojo)}
+.demo-bar button{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:12px;color:var(--tx)}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+.view{display:none}.view.on{display:block}
+h2{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.it{font-family:Lora,serif;font-style:italic;color:var(--rojo)}
+.sub{color:var(--soft);font-size:14px;margin-top:4px}
+/* ---- WhatsApp ---- */
+.wa-wrap{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:start}
+.phone{background:#111;border-radius:40px;padding:12px;box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
+.screen{border-radius:30px;overflow:hidden;background:var(--wabg);height:680px;display:flex;flex-direction:column}
+.wa-h{background:#075E54;color:#fff;padding:14px 14px;display:flex;gap:10px;align-items:center}
+.wa-h i{font-style:normal;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--naranja),var(--rojo));display:grid;place-items:center;font-size:20px}
+.wa-h b{display:block;font-size:15px}.wa-h small{font-size:12px;opacity:.8}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.m{max-width:82%;padding:8px 10px 6px;border-radius:10px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.yo{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
+.m time{display:block;text-align:right;font-size:10px;color:#8696A0;margin-top:2px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:95%}
+.qr button{background:#fff;color:#075E54;border-radius:18px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.qr button:disabled{opacity:.45;cursor:default}
+.wa-in{display:flex;gap:8px;padding:8px;background:#F0F0F0}
+.wa-in input{flex:1;border:0;border-radius:20px;padding:10px 14px;font:inherit;font-size:14px}
+.wa-in button{width:42px;height:42px;border-radius:50%;background:#075E54;color:#fff;font-size:18px}
+.explica{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.explica ol{margin:14px 0 0 18px;display:grid;gap:10px;font-size:15px;line-height:1.45}
+.explica .tip{margin-top:16px;padding:12px 14px;border-radius:14px;background:#FFF1DC;font-size:14px}
+.btn{padding:12px 18px;border-radius:14px;font-weight:800;background:linear-gradient(90deg,var(--naranja),var(--rojo));color:#fff}
+.btn.sec{background:#fff;color:var(--tx);border:1px solid var(--line)}
+/* ---- Cocina ---- */
+.kan{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;margin-top:16px;overflow-x:auto;padding-bottom:6px}
+.col{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;min-height:420px}
+.col h3{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.col h3 span{background:var(--crema);border-radius:999px;padding:2px 9px;font-size:12px}
+.ord{border:1px solid var(--line);border-left:6px solid var(--naranja);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#FFFCF8;animation:in .3s}
+.ord.nuevo{border-left-color:var(--rojo);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+.ord .r{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.ord .ch{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#DCFCE7;color:#166534}
+.ord .ch.web{background:#E0E7FF;color:#3730A3}.ord .ch.local{background:#FEF3C7;color:#92400E}
+.ord ul{list-style:none;margin:8px 0;font-size:14px;line-height:1.5}
+.ord .meta{font-size:12px;color:var(--soft)}
+.ord .t{font-size:12px;font-weight:800;color:var(--rojo)}
+.ord button{margin-top:8px;width:100%;padding:9px;border-radius:10px;background:var(--carbon);color:#fff;font-weight:800;font-size:13px}
+/* ---- Dueño ---- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.kpi small{color:var(--soft);font-weight:700;font-size:13px}
+.kpi b{display:block;font-size:30px;font-weight:900;margin-top:4px;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:12px;font-weight:800;color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h4{font-size:15px;font-weight:900;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--naranja),var(--rojo));min-height:2px;transition:height .4s}
+.bars span{font-size:10px;color:var(--soft);font-weight:700}
+.hb{display:grid;gap:10px}
+.hb .row{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.hb .track{height:12px;border-radius:99px;background:var(--crema);overflow:hidden}
+.hb .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--naranja),var(--rojo));transition:width .4s}
+.stock .row{grid-template-columns:120px 1fr 70px}
+.alert{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-size:13px;font-weight:700;margin-top:8px}
+.alert.ok{background:#F0FDF4;color:#166534}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#FFF1DC;font-weight:800;font-size:11px}
+/* ---- Repartidor ---- */
+.rep{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.rcard .r{display:flex;justify-content:space-between;font-weight:900}
+.rcard p{font-size:14px;margin-top:6px;color:var(--soft)}
+.rcard button{margin-top:10px;width:100%;padding:11px;border-radius:12px;background:var(--ok);color:#fff;font-weight:800}
+.empty{color:var(--soft);font-size:14px;padding:20px;text-align:center;border:2px dashed var(--line);border-radius:16px}
+.toast{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--carbon);color:#fff;padding:12px 16px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);transform:translateY(120%);transition:transform .3s}
+.toast.on{transform:none}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px}
+footer a{color:var(--rojo);font-weight:800;text-decoration:none}
+@media (max-width:860px){
+ .wa-wrap{grid-template-columns:1fr}.screen{height:600px}
+ .kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}
+ .kan{grid-template-columns:repeat(4,240px)}
+ .tabs{margin-left:0;width:100%}.tab{flex:1;justify-content:center;font-size:13px;padding:8px 6px}
+ .hb .row{grid-template-columns:110px 1fr 36px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><i>🍗</i><div>BRASA DORADA<small>Pollos a la brasa · Sistema de gestión</small></div></div>
+ <nav class="tabs">
+  <button class="tab on" data-v="wa">💬 WhatsApp</button>
+  <button class="tab" data-v="cocina">🔥 Cocina <span class="b" id="bCocina">0</span></button>
+  <button class="tab" data-v="rep">🛵 Reparto <span class="b" id="bRep">0</span></button>
+  <button class="tab" data-v="duenio">📊 Dueño</button>
+ </nav>
+</header>
+<div class="demo-bar"><b>DEMO</b> Pollería de ejemplo creada por KALLPA. Los datos son ficticios.
+ <button id="sim">⚡ Simular hora punta</button><button id="reset">↺ Reiniciar demo</button></div>
+
+<main>
+<!-- WhatsApp -->
+<section class="view on" id="v-wa">
+ <div class="wa-wrap">
+  <div class="phone"><div class="screen">
+   <div class="wa-h"><i>🍗</i><div><b>Brasa Dorada</b><small>Asistente automático · en línea</small></div></div>
+   <div class="chat" id="chat"></div>
+   <form class="wa-in" id="waForm"><input id="waTxt" placeholder="Escribe un mensaje" autocomplete="off"><button>➤</button></form>
+  </div></div>
+  <div class="explica">
+   <h2>Tu WhatsApp, <span class="it">conectado a tu negocio.</span></h2>
+   <p class="sub">El asistente atiende solo, pero ahora trabaja con datos reales de tu pollería.</p>
+   <ol>
+    <li><b>Haz un pedido en el chat</b> como si fueras un cliente.</li>
+    <li>El asistente <b>revisa el stock real</b> de pollos antes de confirmar.</li>
+    <li>El pedido aparece <b>al instante en la pantalla de cocina</b>, sin copiar nada a mano.</li>
+    <li>Cuando cocina lo avanza, <b>el cliente recibe avisos automáticos</b>: en la brasa, en camino, entregado.</li>
+    <li>El <b>dueño ve todo en su panel</b>: ventas, productos más pedidos, stock y clientes frecuentes.</li>
+   </ol>
+   <div class="tip">💡 Abre la pestaña <b>🔥 Cocina</b> después de pedir, o pulsa <b>⚡ Simular hora punta</b> para ver varios pedidos entrando.</div>
+  </div>
+ </div>
+</section>
+
+<!-- Cocina -->
+<section class="view" id="v-cocina">
+ <h2>Pantalla de <span class="it">cocina</span></h2>
+ <p class="sub">Todos los pedidos (WhatsApp, web y salón) en un solo lugar, con su tiempo.</p>
+ <div class="kan" id="kan"></div>
+</section>
+
+<!-- Reparto -->
+<section class="view" id="v-rep">
+ <h2>App del <span class="it">repartidor</span></h2>
+ <p class="sub">Pedidos listos para entregar, con dirección y forma de pago.</p>
+ <div class="rep" id="rep"></div>
+</section>
+
+<!-- Dueño -->
+<section class="view" id="v-duenio">
+ <h2>Panel del <span class="it">dueño</span></h2>
+ <p class="sub">Tu pollería en tiempo real, desde tu celular. Hoy, <span id="hoy"></span>.</p>
+ <div class="kpis">
+  <div class="kpi"><small>Ventas de hoy</small><b id="kVentas">S/ 0</b><em id="kVentasT"></em></div>
+  <div class="kpi"><small>Pedidos</small><b id="kPed">0</b><em id="kPedT"></em></div>
+  <div class="kpi"><small>Ticket promedio</small><b id="kTicket">S/ 0</b></div>
+  <div class="kpi"><small>Pollos vendidos</small><b id="kPollos">0</b></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h4>Ventas por hora</h4><div class="bars" id="horas"></div></div>
+  <div class="panel"><h4>Pedidos por canal</h4><div class="hb" id="canales"></div></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h4>Lo más vendido hoy</h4><div class="hb" id="top"></div></div>
+  <div class="panel"><h4>Stock de insumos</h4><div class="hb stock" id="stock"></div><div id="alertas"></div></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><h4>Clientes frecuentes · fidelización</h4>
+  <table><thead><tr><th>Cliente</th><th>Pedidos</th><th>Gastó</th><th>Beneficio</th></tr></thead><tbody id="clientes"></tbody></table></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<footer>Demo hecha por <a href="https://kallpa.iamasterperu.workers.dev/">KALLPA</a> · Apps a medida para tu negocio en 7 días · <a href="https://wa.me/51993895946">WhatsApp +51 993 895 946</a></footer>
+
+<script>
+const CARTA=[
+ {id:'c',n:'1/4 de pollo',d:'con papas y ensalada',p:18,pollo:.25,papa:1},
+ {id:'m',n:'1/2 pollo',d:'con papas y ensalada',p:32,pollo:.5,papa:2},
+ {id:'e',n:'1 pollo entero',d:'con papas familiares',p:58,pollo:1,papa:4},
+ {id:'f',n:'Combo familiar',d:'1 pollo + papas + ensalada + Inca Kola 1.5 L',p:69,pollo:1,papa:4,gas:1},
+ {id:'o',n:'Mostrito',d:'1/4 de pollo con chaufa',p:20,pollo:.25},
+ {id:'g',n:'Inca Kola 1.5 L',d:'',p:10,gas:1},
+ {id:'h',n:'Chicha morada 1 L',d:'',p:9}
+];
+const POR_ID=Object.fromEntries(CARTA.map(x=>[x.id,x]));
+const ESTADOS=['nuevo','brasa','listo','camino','entregado'];
+const NOMBRE_EST={nuevo:'Nuevos',brasa:'En la brasa',listo:'Listos',camino:'En camino'};
+const KEY='demo-brasa-dorada-v1';
+const NOMBRES=['Rosa Quispe','Carlos Huamán','Lucía Flores','Jorge Ramos','Ana Torres','Miguel Castillo','Patricia Vega','Luis Mendoza','Carmen Rojas','Diego Salazar'];
+const DIRS=['Av. Los Olivos 345, SMP','Jr. Huancavelica 120, Cercado','Calle Las Begonias 88, San Isidro','Av. Perú 1520, SMP','Av. Universitaria 2201, Los Olivos'];
+const $=s=>document.querySelector(s);
+const hhmm=d=>new Date(d).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+const sol=n=>'S/ '+n.toLocaleString('es-PE',{minimumFractionDigits:0,maximumFractionDigits:2});
+const bc=('BroadcastChannel' in window)?new BroadcastChannel(KEY):null;
+let S;
+
+function semilla(){
+ // pedidos ya entregados más temprano hoy, para que el panel no esté vacío
+ const hoy=new Date();hoy.setHours(11,30,0,0);if(Date.now()-hoy.getTime()<4*3600000)hoy.setTime(Date.now()-5*3600000);const ords=[];let num=1001;
+ const r=mulberry(7);
+ for(let i=0;i<26;i++){
+  const t=new Date(hoy.getTime()+i*(9+Math.floor(r()*14))*60000);
+  if(t>Date.now())break;
+  const items={};const k=1+Math.floor(r()*2);
+  for(let j=0;j<k;j++){const it=['c','m','e','f','o','g','h'][Math.floor(r()*7)];items[it]=(items[it]||0)+1}
+  ords.push({num:num++,cliente:NOMBRES[Math.floor(r()*NOMBRES.length)],canal:['wa','wa','wa','web','local'][Math.floor(r()*5)],items,total:totalDe(items),
+   tipo:r()<.7?'delivery':'recojo',dir:DIRS[Math.floor(r()*DIRS.length)],pago:['Yape','Efectivo','Tarjeta'][Math.floor(r()*3)],estado:'entregado',t:t.getTime()});
+ }
+ const st={pollos:40,papas:120,gaseosas:30};
+ ords.forEach(o=>consumir(st,o.items));
+ return {ords,num,stock:st,chat:[],flujo:null,carrito:{}};
+}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function totalDe(items){return Object.entries(items).reduce((s,[k,q])=>s+POR_ID[k].p*q,0)}
+function necesita(items){const n={pollos:0,papas:0,gaseosas:0};for(const[k,q]of Object.entries(items)){const x=POR_ID[k];n.pollos+=(x.pollo||0)*q;n.papas+=(x.papa||0)*q;n.gaseosas+=(x.gas||0)*q}return n}
+function consumir(st,items){const n=necesita(items);st.pollos=+(st.pollos-n.pollos).toFixed(2);st.papas-=n.papas;st.gaseosas-=n.gaseosas}
+
+function cargar(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.ords)S=semilla();if(!S.chat.length)saludo(false)}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}bc&&bc.postMessage('x')}
+bc&&(bc.onmessage=()=>{cargar();pintarTodo()});
+window.addEventListener('storage',e=>{if(e.key===KEY){cargar();pintarTodo()}});
+
+/* ---------- WhatsApp ---------- */
+function msg(de,texto,botones){S.chat.push({de,texto,botones:botones||null,t:Date.now()});}
+function saludo(g=true){msg('bot','¡Hola! 👋 Bienvenido a *Brasa Dorada* 🍗\nPollo a la brasa jugosito, a leña.\n¿En qué te ayudo?',[['pedir','🍗 Hacer un pedido'],['carta','📋 Ver la carta'],['horario','🕒 Horario y zonas']]);if(g)guardar()}
+function pintarChat(){
+ const c=$('#chat');c.innerHTML='';
+ S.chat.forEach((m,i)=>{
+  const d=document.createElement('div');d.className='m '+(m.de==='bot'?'bot':'yo');
+  d.innerHTML=m.texto.replace(/[<>&]/g,s=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[s])).replace(/\*([^*]+)\*/g,'<b>$1</b>')+`<time>${hhmm(m.t)}</time>`;c.appendChild(d);
+  if(m.botones){const q=document.createElement('div');q.className='qr';const ultimo=i===S.chat.length-1;
+   m.botones.forEach(([id,txt])=>{const b=document.createElement('button');b.textContent=txt;b.disabled=!ultimo;b.onclick=()=>accion(id,txt);q.appendChild(b)});c.appendChild(q)}
+ });
+ c.scrollTop=c.scrollHeight;
+}
+function botonesCarta(){const b=CARTA.map(x=>['add:'+x.id,`+ ${x.n} · ${sol(x.p)}`]);if(Object.keys(S.carrito).length)b.push(['listo','✅ Listo, es todo']);return b}
+function resumenCarrito(){return Object.entries(S.carrito).map(([k,q])=>`${q} × ${POR_ID[k].n}`).join('\n')}
+function accion(id,txt){
+ msg('yo',txt);
+ if(id==='pedir'||id==='carta'){
+  if(id==='carta')msg('bot','📋 *Nuestra carta*\n'+CARTA.map(x=>`• ${x.n}${x.d?' ('+x.d+')':''}: ${sol(x.p)}`).join('\n'));
+  S.carrito={};msg('bot',`🔥 Hoy tenemos *${Math.floor(S.stock.pollos)} pollos* disponibles.\nToca lo que quieras agregar:`,botonesCarta());
+ }else if(id==='horario'){
+  msg('bot','🕒 Atendemos todos los días de 12:00 a 11:00 pm.\n🛵 Delivery a SMP, Los Olivos, Cercado y San Isidro.',[['pedir','🍗 Hacer un pedido']]);
+ }else if(id.startsWith('add:')){
+  const k=id.slice(4);const prueba={...S.carrito,[k]:(S.carrito[k]||0)+1};const n=necesita(prueba);
+  if(n.pollos>S.stock.pollos||n.papas>S.stock.papas||n.gaseosas>S.stock.gaseosas){
+   msg('bot',`😔 Lo siento, en este momento solo nos quedan ${Math.floor(S.stock.pollos)} pollos. ¿Te ofrezco otra cosa?`,botonesCarta());
+  }else{S.carrito=prueba;msg('bot',`🛒 *Tu pedido:*\n${resumenCarrito()}\n*Total: ${sol(totalDe(S.carrito))}*\n¿Algo más?`,botonesCarta())}
+ }else if(id==='listo'){
+  msg('bot','¿Lo quieres por *delivery* o lo *recoges* en el local?',[['tipo:delivery','🛵 Delivery'],['tipo:recojo','🏪 Recojo en tienda']]);
+ }else if(id.startsWith('tipo:')){
+  S.flujo={tipo:id.slice(5)};
+  if(S.flujo.tipo==='delivery')msg('bot','📍 ¿A qué dirección te lo enviamos? Escríbela o elige una:',[['dir:Av. Los Olivos 345, SMP','📍 Av. Los Olivos 345, SMP'],['dir:Jr. Huancavelica 120, Cercado','📍 Jr. Huancavelica 120, Cercado']]);
+  else pedirPago();
+ }else if(id.startsWith('dir:')){S.flujo.dir=id.slice(4);pedirPago();
+ }else if(id.startsWith('pago:')){confirmar(id.slice(5));
+ }else if(id==='seguir'){const o=ultimoPedidoCliente();msg('bot',o?`📦 Pedido *#${o.num}*: ${textoEstado(o.estado)}`:'Aún no tienes pedidos.')}
+ guardar();pintarTodo();
+}
+function pedirPago(){msg('bot','💳 ¿Cómo vas a pagar?',[['pago:Yape','📱 Yape / Plin'],['pago:Efectivo','💵 Efectivo'],['pago:Tarjeta','💳 Tarjeta (POS)']])}
+function confirmar(pago){
+ const items=S.carrito;if(!Object.keys(items).length)return;
+ const o={num:S.num++,cliente:'Tú (cliente demo)',canal:'wa',items,total:totalDe(items),tipo:S.flujo?.tipo||'recojo',dir:S.flujo?.dir||'Recojo en tienda',pago,estado:'nuevo',t:Date.now(),demo:true};
+ S.ords.push(o);consumir(S.stock,items);S.carrito={};S.flujo=null;
+ msg('bot',`✅ *¡Pedido #${o.num} confirmado!*\n${Object.entries(items).map(([k,q])=>`${q} × ${POR_ID[k].n}`).join('\n')}\n*Total: ${sol(o.total)}* · ${pago}\n${o.tipo==='delivery'?'🛵 Llega en 35 a 45 min a: '+o.dir:'🏪 Listo para recoger en 25 min'}\nTe aviso por aquí cada vez que avance 🔔`,[['seguir','📦 ¿Cómo va mi pedido?'],['pedir','🍗 Pedir otra cosa']]);
+ aviso(`🔔 Nuevo pedido #${o.num} por WhatsApp → enviado a cocina`);
+}
+function textoEstado(e){return{nuevo:'recibido en cocina 🧾',brasa:'en la brasa 🔥',listo:'listo ✅',camino:'en camino 🛵',entregado:'entregado. ¡Buen provecho! 🍗'}[e]}
+function ultimoPedidoCliente(){return[...S.ords].reverse().find(o=>o.demo)}
+$('#waForm').onsubmit=e=>{e.preventDefault();const v=$('#waTxt').value.trim();if(!v)return;$('#waTxt').value='';
+ const t=v.toLowerCase();
+ if(S.flujo&&S.flujo.tipo==='delivery'&&!S.flujo.dir){msg('yo',v);S.flujo.dir=v;pedirPago();guardar();pintarTodo();return}
+ if(/carta|men[uú]|precio/.test(t))return accion('carta',v);
+ if(/hora|abren|zona|delivery a/.test(t))return accion('horario',v);
+ if(/pedido|va mi|demora/.test(t)&&ultimoPedidoCliente())return accion('seguir',v);
+ if(/pollo|pedir|quiero|combo/.test(t))return accion('pedir',v);
+ msg('yo',v);msg('bot','¡Claro! 😊 Te ayudo con eso. ¿Qué deseas hacer?',[['pedir','🍗 Hacer un pedido'],['carta','📋 Ver la carta'],['horario','🕒 Horario y zonas']]);guardar();pintarTodo();
+};
+
+/* ---------- Cocina y reparto ---------- */
+function avanzar(num){
+ const o=S.ords.find(x=>x.num===num);if(!o)return;
+ let i=ESTADOS.indexOf(o.estado)+1;if(o.estado==='listo'&&o.tipo==='recojo')i=4;
+ o.estado=ESTADOS[i];o['t_'+o.estado]=Date.now();
+ if(o.demo){const txt={brasa:`🔥 Tu pedido *#${o.num}* ya está en la brasa.`,listo:o.tipo==='recojo'?`✅ Tu pedido *#${o.num}* está listo. ¡Te esperamos!`:`✅ Tu pedido *#${o.num}* está listo y sale en un momento.`,camino:`🛵 Tu pedido *#${o.num}* va en camino con Kevin.`,entregado:`🍗 ¡Pedido *#${o.num}* entregado! Gracias por tu compra.\n⭐ Llevas puntos para tu próximo 1/4 gratis.`}[o.estado];if(txt)msg('bot',txt)}
+ guardar();pintarTodo();
+}
+function tarjeta(o){
+ const min=Math.max(0,Math.round((Date.now()-o.t)/60000));
+ const sig={nuevo:'🔥 Pasar a la brasa',brasa:'✅ Marcar listo',listo:o.tipo==='delivery'?'🛵 Entregar a repartidor':'🏪 Entregado en tienda',camino:'Entregado'}[o.estado];
+ return `<div class="ord ${o.estado==='nuevo'?'nuevo':''}"><div class="r"><span>#${o.num}</span><span class="ch ${o.canal}">${{wa:'WhatsApp',web:'Web',local:'Salón'}[o.canal]}</span></div>
+ <ul>${Object.entries(o.items).map(([k,q])=>`<li>${q} × ${POR_ID[k].n}</li>`).join('')}</ul>
+ <div class="meta">${o.cliente} · ${o.tipo==='delivery'?'🛵 Delivery':'🏪 Recojo'}</div><div class="t">⏱ hace ${min} min</div>
+ ${o.estado!=='camino'?`<button onclick="avanzar(${o.num})">${sig}</button>`:''}</div>`;
+}
+function pintarCocina(){
+ const act=S.ords.filter(o=>o.estado!=='entregado');
+ $('#kan').innerHTML=['nuevo','brasa','listo','camino'].map(e=>{const l=act.filter(o=>o.estado===e);
+  return `<div class="col"><h3>${NOMBRE_EST[e]} <span>${l.length}</span></h3>${l.map(tarjeta).join('')||'<div class="empty">Sin pedidos</div>'}</div>`}).join('');
+ $('#bCocina').textContent=act.filter(o=>['nuevo','brasa'].includes(o.estado)).length;
+ const rep=act.filter(o=>o.tipo==='delivery'&&['listo','camino'].includes(o.estado));
+ $('#bRep').textContent=rep.length;
+ $('#rep').innerHTML=rep.map(o=>`<div class="rcard"><div class="r"><span>#${o.num}</span><span>${sol(o.total)}</span></div>
+  <p>👤 ${o.cliente}</p><p>📍 ${o.dir}</p><p>💳 ${o.pago}${o.pago==='Efectivo'?' · llevar vuelto':''}</p>
+  <button onclick="avanzar(${o.num})">${o.estado==='listo'?'🛵 Recogí el pedido':'✅ Pedido entregado'}</button></div>`).join('')||'<div class="empty">No hay pedidos para repartir. Cuando cocina marque uno como listo, aparece aquí.</div>';
+}
+
+/* ---------- Dueño ---------- */
+function pintarDuenio(){
+ const o=S.ords;const total=o.reduce((s,x)=>s+x.total,0);
+ $('#hoy').textContent=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
+ $('#kVentas').textContent=sol(total);$('#kVentasT').textContent='▲ en vivo';
+ $('#kPed').textContent=o.length;$('#kPedT').textContent=o.filter(x=>x.estado!=='entregado').length+' en curso';
+ $('#kTicket').textContent=sol(o.length?Math.round(total/o.length):0);
+ $('#kPollos').textContent=(Math.round(o.reduce((s,x)=>s+necesita(x.items).pollos,0)*10)/10).toLocaleString('es-PE');
+ const hs={};o.forEach(x=>{const h=new Date(x.t).getHours();hs[h]=(hs[h]||0)+x.total});const hh=Object.keys(hs).map(Number);for(let h=Math.min(...hh);h<=Math.max(...hh);h++)hs[h]=hs[h]||0;
+ const mx=Math.max(1,...Object.values(hs));
+ $('#horas').innerHTML=Object.entries(hs).map(([h,v])=>`<div><i style="height:${v/mx*100}%" title="${sol(v)}"></i><span>${h}h</span></div>`).join('');
+ const can={wa:0,web:0,local:0};o.forEach(x=>can[x.canal]++);const mc=Math.max(1,...Object.values(can));
+ $('#canales').innerHTML=[['wa','💬 WhatsApp'],['web','🌐 Web'],['local','🏪 Salón']].map(([k,n])=>`<div class="row"><span>${n}</span><div class="track"><div class="fill" style="width:${can[k]/mc*100}%"></div></div><b>${can[k]}</b></div>`).join('');
+ const tp={};o.forEach(x=>Object.entries(x.items).forEach(([k,q])=>tp[k]=(tp[k]||0)+q));
+ const tl=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);const mt=Math.max(1,...tl.map(x=>x[1]));
+ $('#top').innerHTML=tl.map(([k,q])=>`<div class="row"><span>${POR_ID[k].n}</span><div class="track"><div class="fill" style="width:${q/mt*100}%"></div></div><b>${q}</b></div>`).join('');
+ const st=S.stock;const lim={pollos:40,papas:120,gaseosas:30};
+ $('#stock').innerHTML=[['pollos','🍗 Pollos'],['papas','🥔 Papas (kg)'],['gaseosas','🥤 Gaseosas']].map(([k,n])=>`<div class="row"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.max(0,st[k])/lim[k]*100}%;${st[k]/lim[k]<.25?'background:#DC2626':''}"></div></div><b>${Math.max(0,Math.floor(st[k]))}</b></div>`).join('');
+ const al=[];if(st.pollos<12)al.push(`⚠️ Quedan ${Math.floor(st.pollos)} pollos: pide más al proveedor`);if(st.gaseosas<8)al.push(`⚠️ Quedan ${st.gaseosas} gaseosas`);
+ $('#alertas').innerHTML=al.length?al.map(a=>`<div class="alert">${a}</div>`).join(''):'<div class="alert ok">✅ Stock suficiente para la noche</div>';
+ const cl={};o.forEach(x=>{cl[x.cliente]=cl[x.cliente]||{n:0,g:0};cl[x.cliente].n++;cl[x.cliente].g+=x.total});
+ $('#clientes').innerHTML=Object.entries(cl).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([c,v])=>`<tr><td>${c}</td><td>${v.n}</td><td>${sol(v.g)}</td><td><span class="pill">${v.n>=3?'🎁 1/4 gratis':`Faltan ${3-v.n} para premio`}</span></td></tr>`).join('');
+}
+
+/* ---------- general ---------- */
+function pintarTodo(){pintarChat();pintarCocina();pintarDuenio()}
+function aviso(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>x.classList.remove('on'),3200)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));window.scrollTo(0,0)});
+$('#sim').onclick=()=>{
+ const r=Math.random;let n=0;
+ for(let i=0;i<4;i++){const items={};const k=['c','m','e','f','o'][Math.floor(r()*5)];items[k]=1;if(r()<.5)items.g=1;
+  const need=necesita(items);if(need.pollos>S.stock.pollos)break;
+  S.ords.push({num:S.num++,cliente:NOMBRES[Math.floor(r()*NOMBRES.length)],canal:['wa','wa','web','local'][Math.floor(r()*4)],items,total:totalDe(items),tipo:r()<.7?'delivery':'recojo',dir:DIRS[Math.floor(r()*DIRS.length)],pago:['Yape','Efectivo','Tarjeta'][Math.floor(r()*3)],estado:'nuevo',t:Date.now()-Math.floor(r()*6)*60000});
+  consumir(S.stock,items);n++}
+ guardar();pintarTodo();aviso(n?`🔥 Entraron ${n} pedidos nuevos a cocina`:'😔 Ya no queda stock de pollos');
+};
+$('#reset').onclick=()=>{S=semilla();saludo(false);guardar();pintarTodo();aviso('↺ Demo reiniciada')};
+cargar();pintarTodo();setInterval(pintarCocina,30000);
+</script>
+</body>
+</html>
