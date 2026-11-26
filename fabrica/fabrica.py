@@ -233,7 +233,7 @@ def hacer_video(v, voz, salida_dir):
     final = os.path.join(salida_dir, nombre + '.mp4')
     sh('ffmpeg', '-y', '-loglevel', 'error', '-i', mudo, '-i', voz_wav, '-i', mus_wav, '-filter_complex',
        '[2:a]volume=0.32[m];[1:a]asplit=2[v1][v2];[m][v2]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[md];[v1][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2[a]',
-       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', final)
+       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', final)
     ts = lambda x: f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round((x % 1) * 1000)) % 1000:03d}'
     with open(os.path.join(salida_dir, nombre + '.srt'), 'w', encoding='utf-8') as f:
         f.write(''.join(f'{k}\n{ts(a)} --> {ts(b)}\n{c}\n\n' for k, (a, b, c) in enumerate(caps, 1)))

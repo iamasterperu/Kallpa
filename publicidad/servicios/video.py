@@ -127,7 +127,7 @@ def main():
     final = os.path.join(OUT, 'KALLPA-servicios-video.mp4')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]',
                     '-t', str(total), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', str(FPS),
-                    '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', final], check=True)
+                    '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', final], check=True)
     print('✅', final)
 
 

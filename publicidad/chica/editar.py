@@ -94,7 +94,7 @@ subprocess.run(['node', os.path.join(AQUI, '..', 'servicios', 'render.cjs'), os.
 final = os.path.join(OUT, 'video-app-en-3-dias-editado.mp4')
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', SRC, '-framerate', str(FPS), '-i', os.path.join(fr, '%05d.png'), '-i', os.path.join(TMP, 'sfx.wav'),
  '-filter_complex', '[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=30[b];[b][1:v]overlay=0:0[v];'
- '[0:a]aresample=44100[o];[o][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2[a]',
- '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+ '[0:a]aformat=sample_rates=48000:channel_layouts=stereo[o];[2:a]aresample=48000,pan=stereo|c0=c0|c1=c0[s];[o][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.94:level=false[a]',
+ '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k',
  '-movflags', '+faststart', final], check=True)
 print('✅', final)
