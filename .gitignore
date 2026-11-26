@@ -15,3 +15,8 @@ tarjetas/*.png
 tarjetas/*.pdf
 tarjetas/*.jpg
 iamaster-docs/*.pdf
+publicidad/**/salida/
+publicidad/**/_tmp/
+publicidad/**/cap/
+publicidad/**/fondo.png
+publicidad/**/_timeline.json
