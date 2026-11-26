@@ -1,29 +1,46 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:ID;font-weight:900;src:url(../../skills/marketing-de-redes-sociales/assets/fuentes/InterDisplay-Black.otf)}
 @font-face{font-family:IN;font-weight:700;src:url(../../skills/marketing-de-redes-sociales/assets/fuentes/Inter-Bold.otf)}
+@font-face{font-family:LO;font-style:italic;font-weight:600;src:url(../../skills/marketing-de-redes-sociales/assets/fuentes/lora-latin-600-italic.woff2)}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
 *{box-sizing:border-box}
 #root{position:relative;width:1080px;height:1920px}
 .abs{position:absolute}
-#cap{left:40px;right:40px;top:1330px;text-align:center;font-family:ID;font-weight:900;font-size:80px;line-height:1.12;color:#fff;letter-spacing:-.01em}
-#cap .w{display:inline-block;margin:0 .1em;padding:0 .12em;border-radius:16px;
- text-shadow:0 0 2px #000,0 4px 0 rgba(0,0,0,.85),0 8px 24px rgba(0,0,0,.6);-webkit-text-stroke:2px rgba(0,0,0,.55)}
+#cap{left:30px;right:30px;top:1330px;text-align:center;font-family:ID;font-weight:900;font-size:78px;line-height:1.1;color:#fff;z-index:20}
+#cap .w{display:inline-block;margin:0 .08em;padding:0 .14em;border-radius:18px;vertical-align:middle;
+ text-shadow:0 0 3px #000,0 5px 0 rgba(0,0,0,.9),0 10px 26px rgba(0,0,0,.6);-webkit-text-stroke:2.5px rgba(0,0,0,.6)}
 #cap .on{color:#FFE14D}
-#cap .key{color:#FF4FA3}
-.emo{font-size:150px;line-height:1;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
-.banner{left:0;right:0;top:56px;text-align:center}
-.banner span{display:inline-block;font-family:ID;font-weight:900;font-size:62px;padding:18px 34px;border-radius:26px;background:#fff;color:#111;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}
-.banner b{background:linear-gradient(90deg,#FF4FA3,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.badge{font-family:ID;font-weight:900;font-size:58px;padding:16px 30px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#FF4FA3,#8b5cf6);box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
-.cta{left:0;right:0;top:1580px;text-align:center}
+#cap .key{font-size:1.38em;color:#fff;background:linear-gradient(90deg,#FF4FA3,#8b5cf6);-webkit-text-stroke:0;text-shadow:0 4px 0 rgba(0,0,0,.35);box-shadow:0 14px 30px -10px rgba(0,0,0,.6);padding:0 .18em}
+#cap .key.on{background:linear-gradient(90deg,#FFB400,#FF4FA3);color:#fff}
+.emo{font-size:150px;line-height:1;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45));z-index:10}
+#full{inset:0;z-index:5;overflow:hidden;opacity:0;
+ background:radial-gradient(700px 600px at 50% 42%,rgba(139,92,246,.45),transparent 70%),radial-gradient(900px 700px at 100% 0%,rgba(34,211,238,.35),transparent),radial-gradient(900px 700px at 0% 100%,rgba(255,79,163,.30),transparent),#05070f}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(103,232,249,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(103,232,249,.13) 2px,transparent 2px);background-size:90px 90px}
+#circ{position:absolute;inset:0}
+.ring{position:absolute;left:540px;top:820px;border-radius:50%;border:4px solid rgba(103,232,249,.45)}
+.dot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#67e8f9;box-shadow:0 0 18px #67e8f9}
+.pieza{position:absolute;inset:0;display:none}
+.etq{left:0;right:0;text-align:center;font-family:ID;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.05}
+.etq .g{font-family:LO;font-style:italic;font-weight:600;background:linear-gradient(90deg,#22d3ee,#a78bfa,#FF4FA3);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.cien{left:0;right:0;top:560px;text-align:center;font-family:ID;font-weight:900;font-size:330px;line-height:1;letter-spacing:-.04em;
+ background:linear-gradient(180deg,#fff,#a5f3fc 40%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(103,232,249,.55))}
+.sello{display:inline-block;font-family:ID;font-weight:900;font-size:64px;padding:18px 36px;border-radius:24px;color:#111;background:#FFE14D;box-shadow:0 24px 50px -12px rgba(0,0,0,.7)}
+#flashW{inset:0;background:#fff;opacity:0;z-index:6}
+.cta{left:0;right:0;top:1600px;text-align:center;z-index:12}
 .cta span{display:inline-block;font-family:ID;font-weight:900;font-size:64px;padding:26px 46px;border-radius:999px;background:linear-gradient(90deg,#FF4FA3,#8b5cf6);color:#fff;box-shadow:0 24px 60px -10px rgba(255,79,163,.7)}
-.flash{inset:0;background:radial-gradient(circle at 50% 70%,rgba(255,176,32,.55),transparent 60%)}
 </style></head><body><div id="root">
- <!-- bote -->
- <div id="mar" class="abs" style="left:0;top:1560px;width:1080px;height:470px;opacity:0">
-  <svg id="olas" width="1400" height="470" style="position:absolute;left:-160px;top:120px">
-   <path id="o1" fill="#38bdf8" opacity=".85"/><path id="o2" fill="#0ea5e9" opacity=".9"/><path id="o3" fill="#0369a1"/></svg>
-  <svg id="bote" width="360" height="330" viewBox="0 0 360 330" style="position:absolute;left:360px;top:-40px">
+<div id="full" class="abs">
+ <div id="grid"></div>
+ <svg id="circ" width="1080" height="1920"><g stroke="rgba(103,232,249,.35)" stroke-width="3" fill="none">
+  <path d="M0 300 H220 L300 380 H520"/><path d="M1080 420 H860 L780 500 H600"/><path d="M0 1500 H260 L340 1420 H560"/><path d="M1080 1620 H820 L740 1540 H560"/>
+  <path d="M120 0 V160 L200 240 V420"/><path d="M960 1920 V1760 L880 1680 V1500"/></g>
+  <g fill="#67e8f9"><circle cx="520" cy="380" r="7"/><circle cx="600" cy="500" r="7"/><circle cx="560" cy="1420" r="7"/><circle cx="560" cy="1540" r="7"/><circle cx="200" cy="420" r="7"/><circle cx="880" cy="1500" r="7"/></g></svg>
+ <div class="ring" id="r1" style="width:640px;height:640px;margin:-320px 0 0 -320px"></div><div class="ring" id="r2" style="width:860px;height:860px;margin:-430px 0 0 -430px;border-color:rgba(167,139,250,.35)"></div>
+ <div id="dots"></div>
+ <div class="pieza" id="p-bote">
+  <div class="abs etq" style="top:230px;font-size:110px">¡Tu proyecto<br><span class="g">sale a flote!</span></div>
+  <svg width="1500" height="700" style="position:absolute;left:-210px;top:1180px"><path id="w1" fill="#38bdf8" opacity=".8"/><path id="w2" fill="#0ea5e9" opacity=".9"/><path id="w3" fill="#0369a1"/></svg>
+  <svg id="bBote" width="640" height="590" viewBox="0 0 360 330" style="position:absolute;left:220px;top:700px">
    <defs><linearGradient id="vela" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient></defs>
    <rect x="172" y="20" width="10" height="210" rx="4" fill="#78350f"/>
    <path d="M186 30 L300 200 L186 205 Z" fill="url(#vela)" stroke="#cbd5e1" stroke-width="3"/>
@@ -34,61 +51,80 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
    <path d="M182 30 L182 8 L222 18 Z" fill="#facc15"/>
   </svg>
  </div>
- <!-- llave de auto -->
- <div id="flash" class="abs flash" style="opacity:0"></div>
- <div id="llave" class="abs" style="left:660px;top:0;width:300px;height:620px;opacity:0;transform-origin:150px 0">
-  <svg width="300" height="620" viewBox="0 0 300 620">
-   <defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset=".5" stop-color="#f8fafc"/><stop offset="1" stop-color="#64748b"/></linearGradient>
-    <linearGradient id="fob" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
-   <line x1="150" y1="0" x2="150" y2="150" stroke="#e2e8f0" stroke-width="5"/>
-   <circle cx="150" cy="175" r="34" fill="none" stroke="url(#met)" stroke-width="12"/>
-   <rect x="70" y="205" width="160" height="230" rx="62" fill="url(#fob)" stroke="#475569" stroke-width="4"/>
-   <circle cx="150" cy="265" r="24" fill="#1e293b" stroke="#64748b" stroke-width="3"/><path d="M142 265 l6-8 h6 l0 16 h-6z" fill="#cbd5e1"/>
-   <circle cx="150" cy="330" r="24" fill="#1e293b" stroke="#64748b" stroke-width="3"/><rect x="142" y="322" width="16" height="16" rx="3" fill="none" stroke="#cbd5e1" stroke-width="3"/>
-   <circle id="led" cx="150" cy="390" r="8" fill="#ef4444"/>
-   <path d="M132 432 h36 v120 l-8 10 h-6 v-14 h-8 v14 h-6 l-8 -10 z" fill="url(#met)" stroke="#64748b" stroke-width="3"/>
-   <path d="M150 445 v95" stroke="#64748b" stroke-width="3"/>
-  </svg>
+ <div class="pieza" id="p-llave">
+  <div class="abs etq" style="top:180px;font-size:104px">Te entrego<br><span class="g">las llaves</span> 🔑</div>
+  <div id="kGlow" class="abs" style="left:240px;top:640px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,32,.75),transparent 65%);opacity:0"></div>
+  <div id="kKey" class="abs" style="left:390px;top:420px;width:300px;height:620px;transform-origin:150px 0">
+   <svg width="300" height="620" viewBox="0 0 300 620">
+    <defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset=".5" stop-color="#f8fafc"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+     <linearGradient id="fob" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+    <line x1="150" y1="0" x2="150" y2="150" stroke="#e2e8f0" stroke-width="5"/>
+    <circle cx="150" cy="175" r="34" fill="none" stroke="url(#met)" stroke-width="12"/>
+    <rect x="70" y="205" width="160" height="230" rx="62" fill="url(#fob)" stroke="#475569" stroke-width="4"/>
+    <circle cx="150" cy="265" r="24" fill="#1e293b" stroke="#64748b" stroke-width="3"/><path d="M142 265 l6-8 h6 l0 16 h-6z" fill="#cbd5e1"/>
+    <circle cx="150" cy="330" r="24" fill="#1e293b" stroke="#64748b" stroke-width="3"/><rect x="142" y="322" width="16" height="16" rx="3" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <circle id="led" cx="150" cy="390" r="9" fill="#ef4444"/>
+    <path d="M132 432 h36 v120 l-8 10 h-6 v-14 h-8 v14 h-6 l-8 -10 z" fill="url(#met)" stroke="#64748b" stroke-width="3"/>
+    <path d="M150 445 v95" stroke="#64748b" stroke-width="3"/>
+   </svg></div>
+  <div id="km" class="abs" style="left:0;right:0;top:1250px;text-align:center"><span class="sello">🚗 Como un 0 KM</span></div>
  </div>
- <div id="km" class="abs badge" style="left:90px;top:620px;opacity:0">🚗 0 KM</div>
- <div id="banner" class="abs banner" style="opacity:0"><span>¿Necesitas tu <b>APP YA?</b> 🚀</span></div>
- <div id="cap" class="abs"></div>
- <div id="cta" class="abs cta" style="opacity:0"><span>👇 Haz clic aquí 👇</span></div>
+ <div class="pieza" id="p-cien">
+  <div class="abs etq" id="cienTxt" style="top:330px;font-size:96px"></div>
+  <div class="abs cien" id="cienNum">0%</div>
+  <div class="abs" style="left:140px;top:960px;width:800px;height:44px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden"><div id="cienFill" style="height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#FF4FA3)"></div></div>
+  <div id="cienSello" class="abs" style="left:0;right:0;top:1060px;text-align:center"><span class="sello">✅</span></div>
+ </div>
+</div>
+<div id="flashW" class="abs"></div>
+<div id="cap" class="abs"></div>
+<div id="cta" class="abs cta" style="opacity:0"><span>👇 Haz clic aquí 👇</span></div>
 </div>
 <script>
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=p=>1-Math.pow(1-p,3),back=p=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
-let D,EM=[];
-window.init=function(d){D=d;
- d.emojis.forEach((e,i)=>{const el=document.createElement('div');el.className='abs emo';el.textContent=e.e;el.style.left=e.x+'px';el.style.top=e.y+'px';document.getElementById('root').appendChild(el);EM.push({...e,el})});
+let D,EM=[],DOTS=[];
+window.init=function(d){D=d;const R=document.getElementById('root');
+ d.emojis.forEach(e=>{const el=document.createElement('div');el.className='abs emo';el.textContent=e.e;el.style.left=e.x+'px';el.style.top=e.y+'px';R.appendChild(el);EM.push({...e,el})});
+ const dd=document.getElementById('dots');for(let i=0;i<26;i++){const x=document.createElement('div');x.className='dot';dd.appendChild(x);DOTS.push(x)}
 };
-function ola(t,y,amp,len,sp,ph){let p=`M0 ${470}`;for(let x=0;x<=1400;x+=20){p+=` L${x} ${y+Math.sin(x/len+t*sp+ph)*amp}`}return p+` L1400 470 Z`}
+function ola(t,y,amp,len,sp,ph){let p=`M0 700`;for(let x=0;x<=1500;x+=20){p+=` L${x} ${y+Math.sin(x/len+t*sp+ph)*amp}`}return p+` L1500 700 Z`}
 window.setT=function(t){
- // subtítulos
- const W=D.words;let a=-1;W.forEach((w,k)=>{if(t>=w.s-0.02)a=k});
- const cap=document.getElementById('cap');
- if(a<0||t>W[a].e+0.6&&(a+1>=W.length||t<W[a+1].s-0.02)&&t-W[a].e>0.6){cap.innerHTML='';}
- else{const g=W[a].g;cap.innerHTML=W.filter(w=>w.g===g).map(w=>{const k=W.indexOf(w);const p=cl((t-w.s)/.2);const vis=t>=w.s-0.02;const on=k===a;
-  return `<span class="w${on?' on':''}${w.k?' key':''}" style="display:${vis?'inline-block':'none'};opacity:${vis?1:0};transform:scale(${vis?(.55+.45*back(p))*(on?1.1:1):.5}) translateY(${(1-eo(p))*26}px) rotate(${(1-p)*(k%2?5:-5)}deg)">${w.t}</span>`}).join(' ')}
- // emojis
- EM.forEach(e=>{const lt=t-e.s;const vis=lt>=0&&lt<e.d;e.el.style.display=vis?'block':'none';if(!vis)return;const p=cl(lt/.35),q=cl((e.d-lt)/.25);
+ const full=document.getElementById('full');let cur=null;
+ D.cortinas.forEach(c=>{if(t>=c.a&&t<c.b)cur=c});
+ ['bote','llave','cien'].forEach(k=>document.getElementById('p-'+k).style.display=cur&&cur.tipo===k?'block':'none');
+ const fw=document.getElementById('flashW');fw.style.opacity=0;
+ if(cur){const lt=t-cur.a,rest=cur.b-t;const pin=cl(lt/.22),pout=cl(rest/.22);
+  full.style.opacity=Math.min(pin,pout);full.style.transform=`scale(${1+(1-eo(pin))*.18-(1-pout)*.08})`;
+  fw.style.opacity=(lt<.2?Math.max(0,.55-lt*3):0)+(rest<.15?Math.max(0,.4-rest*3):0);
+  document.getElementById('grid').style.transform=`translate(${(t*40)%90}px,${(t*60)%90}px)`;
+  document.getElementById('r1').style.transform=`scale(${1+.08*Math.sin(t*3)}) rotate(${t*20}deg)`;
+  document.getElementById('r2').style.transform=`scale(${1+.06*Math.sin(t*2+1)})`;
+  DOTS.forEach((d,i)=>{const x=(i*173%1040)+20+Math.sin(t+i)*20;const y=1920-((t*120+i*90)%1980);d.style.transform=`translate(${x}px,${y}px)`;d.style.opacity=.3+.5*Math.abs(Math.sin(t*2+i))});
+  const etq=document.querySelector('#p-'+cur.tipo+' .etq');if(etq)etq.style.transform=`scale(${.4+.6*back(cl((lt-.1)/.4))})`;
+  if(cur.tipo==='bote'){
+   document.getElementById('w1').setAttribute('d',ola(t,120,28,110,3.2,0));document.getElementById('w2').setAttribute('d',ola(t,190,34,140,-2.6,1));document.getElementById('w3').setAttribute('d',ola(t,270,24,90,2.1,2));
+   const p=cl(lt/.6);document.getElementById('bBote').style.transform=`translate(${Math.sin(lt*1.3)*60}px,${(1-eo(p))*700+Math.sin(lt*3.1)*24}px) rotate(${Math.sin(lt*2.6)*8}deg)`;
+  }
+  if(cur.tipo==='llave'){const p=cl(lt/.5);const ang=Math.sin(lt*5)*Math.exp(-lt*1.1)*24;
+   document.getElementById('kKey').style.transform=`translateY(${-1100+eo(p)*1100}px) rotate(${ang}deg) scale(1.15)`;
+   const bl=D.beep.some(b=>t>b&&t<b+.13);document.getElementById('led').setAttribute('fill',bl?'#22c55e':'#ef4444');
+   document.getElementById('kGlow').style.opacity=bl?1:0;
+   const km=document.getElementById('km');const lk=t-D.km;km.style.opacity=lk>0?1:0;km.style.transform=`scale(${.3+.7*back(cl(lk/.35))}) rotate(${-4+Math.sin(lk*4)*2}deg)`;
+  }
+  if(cur.tipo==='cien'){const p=cl((lt-.15)/.8);const n=Math.round(eo(p)*100);
+   const ct=document.getElementById('cienTxt');ct.innerHTML=cur.txt;
+   const cn=document.getElementById('cienNum');cn.textContent=n+'%';cn.style.transform=`scale(${(.6+.4*back(cl(lt/.4)))*(n===100?1+.04*Math.sin(lt*10):1)})`;
+   document.getElementById('cienFill').style.width=n+'%';
+   const s=document.getElementById('cienSello');s.style.opacity=n===100?1:0;s.style.transform=`scale(${.3+.7*back(cl((lt-.95)/.3))})`;s.querySelector('span').textContent=cur.sello;
+  }
+ }else{full.style.opacity=0}
+ const W=D.words,cap=document.getElementById('cap');let a=-1;W.forEach((w,k)=>{if(t>=w.s-0.02)a=k});
+ if(a<0||(t-W[a].e>0.7&&(a+1>=W.length||t<W[a+1].s-.02))){cap.innerHTML=''}
+ else{const g=W[a].g;cap.innerHTML=W.filter(w=>w.g===g&&t>=w.s-.02).map(w=>{const k=W.indexOf(w);const p=cl((t-w.s)/.2);const on=k===a;
+  return `<span class="w${on?' on':''}${w.k?' key':''}" style="transform:scale(${(.5+.5*back(p))*(on?1.08:1)}) translateY(${(1-eo(p))*30}px) rotate(${(1-p)*(k%2?6:-6)+(w.k?-2:0)}deg)">${w.t}</span>`}).join(' ')}
+ cap.style.top=(cur?1560:1330)+'px';
+ EM.forEach(e=>{const lt=t-e.s;const vis=lt>=0&&lt<e.d&&!cur;e.el.style.display=vis?'block':'none';if(!vis)return;const p=cl(lt/.35),q=cl((e.d-lt)/.25);
   e.el.style.opacity=Math.min(1,q*1.2);e.el.style.transform=`scale(${(.2+.8*back(p))*(.6+.4*q)}) rotate(${Math.sin(lt*5)*10}deg) translateY(${-lt*30}px)`});
- // banner inicio
- const b=document.getElementById('banner');const bp=cl(t/.4),bq=cl((4.6-t)/.3);b.style.opacity=t<4.6?Math.min(bp,bq):0;b.style.transform=`scale(${.4+.6*back(bp)}) rotate(${Math.sin(t*3)*2}deg)`;
- // bote: 6.9 - 10.3
- const B=D.bote,mar=document.getElementById('mar');const lb=t-B[0];
- if(lb>=0&&t<=B[1]){const p=cl(lb/.6),q=cl((B[1]-t)/.5);mar.style.opacity=Math.min(1,q);mar.style.transform=`translateY(${(1-eo(p))*420+(1-q)*300}px)`;
-  document.getElementById('o1').setAttribute('d',ola(t,170,18,90,3.2,0));document.getElementById('o2').setAttribute('d',ola(t,205,22,120,-2.6,1));document.getElementById('o3').setAttribute('d',ola(t,250,16,70,2.1,2));
-  document.getElementById('bote').style.transform=`translate(${Math.sin(lb*1.3)*40}px,${Math.sin(lb*3.1)*16}px) rotate(${Math.sin(lb*2.6)*7}deg)`;}
- else mar.style.opacity=0;
- // llave: cae y se balancea
- const K=D.llave,ll=document.getElementById('llave');const lk=t-K[0];
- if(lk>=0&&t<=K[1]){const p=cl(lk/.55),q=cl((K[1]-t)/.4);ll.style.opacity=q;const ang=Math.sin(lk*5)*Math.exp(-lk*1.1)*24;
-  ll.style.transform=`translateY(${-760+eo(p)*(760+300)}px) rotate(${ang}deg) scale(${1.45+.05*Math.sin(lk*8)*Math.exp(-lk)})`;
-  const bl=(t>D.beep[0]&&t<D.beep[0]+.12)||(t>D.beep[1]&&t<D.beep[1]+.12);document.getElementById('led').setAttribute('fill',bl?'#22c55e':'#ef4444');
-  const fl=document.getElementById('flash');fl.style.opacity=bl?1:Math.max(0,.0);}
- else{ll.style.opacity=0;document.getElementById('flash').style.opacity=0}
- const km=document.getElementById('km');const lkm=t-D.km[0];if(lkm>=0&&t<=D.km[1]){const p=cl(lkm/.35);km.style.opacity=cl((D.km[1]-t)/.3);km.style.transform=`scale(${.3+.7*back(p)}) rotate(${-8+Math.sin(lkm*4)*3}deg)`}else km.style.opacity=0;
- // CTA final
  const c=document.getElementById('cta');const lc=t-D.cta;if(lc>=0){const p=cl(lc/.4);c.style.opacity=1;c.style.transform=`scale(${(.3+.7*back(p))*(1+.05*Math.sin(lc*7))}) translateY(${Math.abs(Math.sin(lc*4))*-14}px)`}else c.style.opacity=0;
 };
 </script></body></html>

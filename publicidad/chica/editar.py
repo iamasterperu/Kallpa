@@ -3,7 +3,7 @@
 import json, os, subprocess, wave
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__))
-SRC = '/root/.claude/uploads/6a94de8f-5f95-5faa-91d2-e2dcb9b27c60/afa16d20-complet_0202.mp4'
+SRC = '/root/.claude/uploads/6a94de8f-5f95-5faa-91d2-e2dcb9b27c60/a3667310-complet_0202_queda.mp4'
 TMP = os.path.join(AQUI, '_tmp'); OUT = os.path.join(AQUI, 'salida'); os.makedirs(TMP, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 FPS = 30; SR = 44100
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SRC]))
@@ -39,7 +39,11 @@ EMO = [(3.2, '📱', R), (5.6, '⏳', L), (10.0, '💭', R), (11.8, '⚡', L), (
        (19.1, '💻', L), (20.0, '🎨', R), (22.6, '✨', L), (25.3, '🙌', R), (32.2, '🚀', L), (33.7, '📊', R), (34.5, '📄', L),
        (37.4, '✅', R), (40.2, '🚫', L), (43.4, '👨‍💻', R)]
 D = {'words': out, 'emojis': [{'s': s, 'e': e, 'x': p[0], 'y': p[1], 'd': 1.4} for s, e, p in EMO],
-     'bote': [6.9, 10.3], 'llave': [27.45, 30.0], 'beep': [27.95, 28.2], 'km': [29.9, 31.7], 'cta': 46.35, 'total': dur}
+     'cortinas': [{'tipo': 'bote', 'a': 6.95, 'b': 9.9},
+                  {'tipo': 'cien', 'a': 16.0, 'b': 17.6, 'txt': 'Terminada al', 'sello': '✅ Lista para usar'},
+                  {'tipo': 'llave', 'a': 27.45, 'b': 31.0},
+                  {'tipo': 'cien', 'a': 36.05, 'b': 37.9, 'txt': 'Testeada al', 'sello': '✅ Sin errores'}],
+     'beep': [28.05, 28.3], 'km': 29.9, 'cta': 46.35, 'total': dur}
 json.dump(D, open(os.path.join(AQUI, '_timeline.json'), 'w'), ensure_ascii=False)
 
 # ---------- efectos de sonido ----------
@@ -58,11 +62,18 @@ L = int(.7 * SR); x = np.arange(L) / SR; wn = rng.standard_normal(L)
 wn = np.convolve(wn, np.ones(30) / 30, 'same'); add(6.75, wn * np.sin(np.pi * x / .7) ** 2, .5)
 L = int(3.4 * SR); x = np.arange(L) / SR; wv = np.convolve(rng.standard_normal(L), np.ones(120) / 120, 'same')
 add(6.9, wv * (0.6 + 0.4 * np.sin(2 * np.pi * .7 * x)) * np.minimum(1, x / .4) * np.minimum(1, (3.4 - x) / .5), 1.6)
+for c in D['cortinas']:
+    L = int(.5 * SR); x = np.arange(L) / SR; wn2 = np.convolve(rng.standard_normal(L), np.ones(25) / 25, 'same')
+    add(c['a'] - .18, wn2 * np.sin(np.pi * x / .5) ** 2, .45)
+    if c['tipo'] == 'cien':
+        L = int(.9 * SR); x = np.arange(L) / SR
+        add(c['a'] + .95, (np.sin(2 * np.pi * 1760 * x) + .6 * np.sin(2 * np.pi * 2637 * x)) * np.exp(-x / .25), .16)
+        for k in range(8): add(c['a'] + .15 + k * .1, pop(), .07)
 # llavero: tintineo metálico al caer
 for k, dt in enumerate([0.0, .07, .16, .29, .45]):
     L = int(.25 * SR); x = np.arange(L) / SR
     sig = sum(np.sin(2 * np.pi * f * x) for f in (3100 + 400 * k, 4700 + 230 * k, 6200)) / 3 * env(L, .001, .05)
-    add(27.45 + 0.42 + dt, sig, .18)
+    add(27.45 + 0.45 + dt, sig, .18)
 # alarma: chirp-chirp + clac de seguro
 for t0 in D['beep']:
     L = int(.11 * SR); x = np.arange(L) / SR
@@ -80,9 +91,9 @@ with wave.open(os.path.join(TMP, 'sfx.wav'), 'wb') as w:
 # ---------- render y composición ----------
 fr = os.path.join(TMP, 'frames'); os.makedirs(fr, exist_ok=True)
 subprocess.run(['node', os.path.join(AQUI, '..', 'servicios', 'render.cjs'), os.path.join(AQUI, 'overlay.html'), str(dur), fr, str(FPS)], check=True)
-final = os.path.join(OUT, 'video-editado-app-en-3-dias.mp4')
+final = os.path.join(OUT, 'video-app-en-3-dias-editado.mp4')
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', SRC, '-framerate', str(FPS), '-i', os.path.join(fr, '%05d.png'), '-i', os.path.join(TMP, 'sfx.wav'),
- '-filter_complex', '[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=30,eq=contrast=1.04:saturation=1.06[b];[b][1:v]overlay=0:0[v];'
+ '-filter_complex', '[0:v]scale=1080:1920:flags=lanczos,setsar=1,fps=30[b];[b][1:v]overlay=0:0[v];'
  '[0:a]aresample=44100[o];[o][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2[a]',
  '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
  '-movflags', '+faststart', final], check=True)
