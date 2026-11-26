@@ -20,3 +20,4 @@ publicidad/**/_tmp/
 publicidad/**/cap/
 publicidad/**/fondo.png
 publicidad/**/_timeline.json
+**/__pycache__/
