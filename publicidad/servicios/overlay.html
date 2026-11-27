@@ -5,16 +5,16 @@
 @font-face{font-family:LO;font-style:italic;font-weight:600;src:url(../../skills/marketing-de-redes-sociales/assets/fuentes/lora-latin-600-italic.woff2)}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
 *{box-sizing:border-box}
-#root{position:relative;width:1080px;height:1920px;font-family:IN,sans-serif;color:#fff}
+#root{--c1:#22d3ee;--c2:#8b5cf6;--c3:#f0abfc;position:relative;width:1080px;height:1920px;font-family:IN,sans-serif;color:#fff}
 .abs{position:absolute}
 .logo{left:0;right:0;top:64px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:ID;font-weight:900;font-size:40px;letter-spacing:.22em}
-.mk{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#06101f;font-size:38px;letter-spacing:0;transform:rotate(-8deg)}
+.mk{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-size:34px;letter-spacing:0;transform:rotate(-8deg)}
 #bar{left:0;top:0;height:10px;background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
 .esc{position:absolute;inset:0}
 .tit{left:50px;right:50px;top:200px;text-align:center;font-family:ID;font-weight:900;font-size:96px;line-height:1.05;letter-spacing:-.03em}
 .w{display:inline-block;margin:0 .12em;will-change:transform}
-.g{font-family:LO;font-style:italic;font-weight:600;letter-spacing:-.01em;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em}
-.marco{border:10px solid #1f2a44;border-radius:30px;box-shadow:0 0 0 2px rgba(103,232,249,.5),0 40px 90px -20px rgba(34,211,238,.55)}
+.g{font-family:LO;font-style:italic;font-weight:600;letter-spacing:-.01em;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em}
+.marco{border:10px solid #1f2a44;border-radius:30px;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 40px 90px -20px rgba(0,0,0,.7)}
 .chip{left:0;right:0;text-align:center}
 .chip span{display:inline-block;font-family:ID;font-weight:800;font-size:38px;padding:16px 30px;border-radius:999px;background:#fff;color:#0B1220;box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
 .sello{font-family:ID;font-weight:900;font-size:30px;padding:12px 22px;border-radius:16px;background:#facc15;color:#111;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
@@ -24,10 +24,10 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .emo{font-size:170px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
 .x{font-size:150px;color:#ef4444;font-family:ID;font-weight:900;text-shadow:0 10px 30px rgba(239,68,68,.7)}
 .card{left:110px;right:110px;height:150px;border-radius:34px;display:flex;align-items:center;gap:26px;padding:0 36px;font-family:ID;font-weight:900;font-size:52px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.card i{font-style:normal;width:96px;height:96px;border-radius:26px;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,rgba(34,211,238,.35),rgba(139,92,246,.45));flex:none}
+.card i{font-style:normal;width:96px;height:96px;border-radius:26px;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,var(--c1),var(--c2));flex:none}
 .wa{width:250px;height:250px;border-radius:70px;background:#25D366;display:grid;place-items:center;box-shadow:0 30px 70px -10px rgba(37,211,102,.6)}
 .tel{left:0;right:0;text-align:center;font-family:ID;font-weight:900;font-size:108px;letter-spacing:-.02em}
-.pill{display:inline-block;font-family:ID;font-weight:900;font-size:44px;padding:18px 34px;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#8b5cf6);color:#06101f;margin:0 10px}
+.pill{display:inline-block;font-family:ID;font-weight:900;font-size:44px;padding:18px 34px;border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;margin:0 10px}
 .chispa{width:34px;height:34px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 </style></head><body><div id="root"></div>
 <script>
@@ -41,8 +41,9 @@ function palabras(txt){ // "*frase*" -> resaltada
 function el(tag,cls,html,style){const d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;if(style)d.style.cssText=style;return d}
 window.init=function(tl){
  TL=tl;R.innerHTML='';
- R.appendChild(el('div','abs','', 'left:0;top:0;height:10px;width:0;background:linear-gradient(90deg,#22d3ee,#8b5cf6)')).id='bar';
- R.appendChild(el('div','abs logo','<div class="mk">K</div>KALLPA'));
+ const M=tl.marca;R.style.setProperty('--c1',M.c1);R.style.setProperty('--c2',M.c2);R.style.setProperty('--c3',M.c3);
+ R.appendChild(el('div','abs','', 'left:0;top:0;height:10px;width:0;background:linear-gradient(90deg,var(--c1),var(--c2))')).id='bar';
+ R.appendChild(el('div','abs logo',`<div class="mk">${M.mk}</div>${M.palabra}`));
  // chispas de fondo (siempre en movimiento)
  for(let i=0;i<14;i++){const c=el('div','abs chispa');c.dataset.k=i;c.style.opacity=.5;R.appendChild(c);E.push({tipo:'chispa',el:c,k:i})}
  tl.escenas.forEach((s,si)=>{
@@ -72,6 +73,18 @@ window.init=function(tl){
    const pl=el('div','abs chip','<span class="pill">Reunión GRATIS</span><span class="pill">Demo GRATIS</span>','top:1050px');box.appendChild(pl);o.extra.push({el:pl,d:.9,tipo:'pop'});
    const f=el('div','abs chip','<span style="background:#facc15">Si te gusta, la comprás ✅</span>','top:1250px');box.appendChild(f);o.extra.push({el:f,d:1.6,tipo:'pop'});
   }
+  if(s.tipo==='mundo'){
+   const gl=el('div','abs emo','🌎','left:390px;top:760px;font-size:300px');box.appendChild(gl);o.extra.push({el:gl,d:.15,tipo:'globo'});
+   s.items.forEach((it,k)=>{const ang=k/s.items.length*Math.PI*2-Math.PI/2;const x=540+Math.cos(ang)*390-130,y=920+Math.sin(ang)*320-40;
+    const c=el('div','abs',`<span style="display:inline-block;font-family:ID;font-weight:900;font-size:36px;padding:14px 22px;border-radius:999px;background:#fff;color:#111;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)">${it}</span>`,`left:${x}px;top:${y}px;width:260px;text-align:center`);
+    box.appendChild(c);o.extra.push({el:c,d:.4+k*.12,tipo:'pop'})});
+  }
+  if(s.tipo==='cta_redes'){
+   const b=el('div','abs chip','<span style="font-size:86px;padding:26px 50px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff">💬 Comenta APP</span>','top:600px');box.appendChild(b);o.extra.push({el:b,d:.2,tipo:'pulse'});
+   const l=el('div','abs chip','<span>🔗 Link en la descripción</span>','top:820px');box.appendChild(l);o.extra.push({el:l,d:.7,tipo:'pop'});
+   const pl=el('div','abs chip','<span class="pill">Reunión GRATIS</span><span class="pill">Demo GRATIS</span>','top:990px');box.appendChild(pl);o.extra.push({el:pl,d:1.1,tipo:'pop'});
+   const f=el('div','abs chip','<span style="background:#facc15">🌎 Atendemos a todo el mundo</span>','top:1180px');box.appendChild(f);o.extra.push({el:f,d:1.6,tipo:'pop'});
+  }
   E.push({tipo:'esc',...o});
  });
 };
@@ -92,6 +105,7 @@ window.setT=function(t){
    if(x.tipo==='pop'){x.el.style.opacity=cl(p*2);x.el.style.transform=`scale(${.3+.7*back(p)}) rotate(${(x.rot||0)+(1-p)*-10}deg)`}
    if(x.tipo==='slide'){x.el.style.opacity=cl(p*2);x.el.style.transform=`translateX(${(1-eo(p))*(x.k%2?700:-700)}px) rotate(${(1-p)*(x.k%2?6:-6)}deg)`}
    if(x.tipo==='shake'){x.el.style.opacity=cl(p*2);x.el.style.transform=`scale(${.3+.7*back(p)}) rotate(${Math.sin(lt*14+x.k)*9}deg) translateY(${Math.sin(lt*9+x.k*2)*12}px)`}
+   if(x.tipo==='globo'){x.el.style.opacity=cl(p*2);x.el.style.transform=`scale(${(.3+.7*back(p))*(1+.04*Math.sin(lt*4))}) rotate(${Math.sin(lt*1.5)*12}deg)`}
    if(x.tipo==='pulse'){x.el.style.opacity=cl(p*2);x.el.style.transform=`scale(${(.3+.7*back(p))*(1+.06*Math.sin(lt*7))})`}
   });
  });
